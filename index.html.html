@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Refrd</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0D0500;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;overflow:hidden;color:#fff}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;outline:none;border:none}
+:root{--bg:#0D0500;--bg2:#150800;--bg3:#1C0C03;--bg4:#241004;--or1:#FF5C1A;--or2:#FF7A3D;--or3:#FF9A6C;--or4:#3D1800;--or5:#2A1000;--off:#F5E6D8;--muted:#B8845A;--hint:#7A4A2A;--ink:#3D1F0A}
+#app{display:flex;align-items:center;justify-content:center;width:100%;height:100%;gap:40px;position:relative;overflow:hidden}
+#app::before{content:'';position:absolute;top:-80px;right:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,26,.1),transparent 70%);pointer-events:none}
+.sidebar{display:none;flex-direction:column;gap:14px;max-width:210px}
+@media(min-width:520px){.sidebar{display:flex}}
+.s-logo{font-size:34px;font-weight:800;color:#fff;letter-spacing:-2px}.s-logo span{color:#FF5C1A}
+.s-tag{font-size:12px;color:#B8845A;line-height:1.65}
+.s-pills{display:flex;flex-wrap:wrap;gap:6px}
+.s-pill{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;background:#2A1000;border:1px solid #3D1800;color:#FF7A3D}
+.s-note{font-size:11px;color:#7A4A2A;line-height:1.55;padding:10px 12px;border-radius:12px;background:#1C0C03;border:1px solid #2A1000}
+.phone{width:375px;height:812px;background:#0D0500;border-radius:50px;border:2px solid #3D1800;overflow:hidden;position:relative;flex-shrink:0;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:32px;background:#0D0500;border-radius:0 0 18px 18px;border:2px solid #3D1800;border-top:none;z-index:100}
+.sbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 8px;z-index:90;pointer-events:none;background:#0D0500}
+.sbar-t{font-size:14px;font-weight:700}
+.sbar-i{font-size:10px;color:#7A4A2A}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-top:50px}
+.scr::-webkit-scrollbar{display:none}
+.scr.hidden{display:none}
+@keyframes sIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.anim{animation:sIn .28s cubic-bezier(.4,0,.2,1)}
+.pad{padding:12px 20px 100px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;color:#FF5C1A;margin-bottom:6px}
+.h1{font-size:28px;font-weight:800;line-height:1.15;margin-bottom:6px}
+.h2{font-size:22px;font-weight:700;line-height:1.2}
+.h3{font-size:15px;font-weight:700}
+.sub{font-size:13px;color:#B8845A;line-height:1.6}
+.btn{display:block;width:100%;padding:14px;border-radius:18px;font-size:14px;font-weight:700;text-align:center;transition:opacity .15s,transform .1s;cursor:pointer}
+.btn:active{transform:scale(.97);opacity:.88}
+.btn-p{background:#FF5C1A;color:#fff}
+.btn-g{background:transparent;color:#F5E6D8;border:1.5px solid #3D1800}
+.btn-g:hover{border-color:#FF7A3D;background:#2A1000}
+.btn-sm{padding:9px 18px;border-radius:12px;font-size:12px;font-weight:700;background:#FF5C1A;color:#fff;cursor:pointer;border:none}
+.btn-o{padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;border:1.5px solid #3D1800;color:#B8845A;background:transparent;cursor:pointer}
+.card{background:#1C0C03;border:1.5px solid #3D1800;border-radius:20px;overflow:hidden;margin-bottom:10px}
+.card:hover{border-color:#FF9A6C}
+.cb{padding:14px 16px}
+.cbar{height:3px;background:#FF5C1A}
+.inp{width:100%;background:#1C0C03;border:1.5px solid #3D1800;border-radius:14px;padding:13px 16px;font-size:15px;color:#fff;transition:border-color .2s}
+.inp::placeholder{color:#7A4A2A}
+.inp:focus{border-color:#FF7A3D}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.pill-or{background:#2A1000;border:1px solid #3D1800;color:#FF7A3D}
+.pill-g{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#4ade80}
+.pill-b{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:#60a5fa}
+.ai-b{background:#FF5C1A;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700;color:#fff}
+.ai-s{background:#2A1000;border:1px solid #3D1800;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.ai-t{font-size:12px;color:#FF9A6C;line-height:1.5}
+.av{border-radius:50%;background:#FF5C1A;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0}
+.hero{background:#FF5C1A;border-radius:24px;padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#1C0C03;border:1.5px solid #3D1800;border-radius:16px;padding:10px 6px;text-align:center}
+.stat-n{font-size:19px;font-weight:800;color:#FF5C1A;line-height:1}
+.stat-l{font-size:9px;color:#B8845A;font-weight:600;letter-spacing:.04em;margin-top:3px}
+.bnav{position:absolute;bottom:0;left:0;right:0;height:70px;background:#150800;border-top:1.5px solid #2A1000;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px;z-index:80}
+.bn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 12px;border-radius:10px}
+.bn-bar{width:22px;height:3px;border-radius:2px;background:#2A1000;transition:background .2s}
+.bn-bar.on{background:#FF5C1A}
+.bn-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;color:#7A4A2A;transition:color .2s}
+.bn-lbl.on{color:#FF7A3D}
+.pipe{display:flex;align-items:center;gap:0}
+.ps{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.pl{flex:1;height:2px;background:#2A1000}
+.pl.d{background:#FF5C1A}
+.divider{display:flex;align-items:center;gap:10px;font-size:11px;color:#7A4A2A;margin:14px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#2A1000}
+.otp-wrap{display:flex;gap:8px;margin-bottom:12px}
+.otp-b{flex:1;height:54px;background:#1C0C03;border:1.5px solid #3D1800;border-radius:12px;text-align:center;font-size:22px;font-weight:700;color:#fff;transition:border-color .2s}
+.otp-b:focus{border-color:#FF5C1A}
+.rc{background:#1C0C03;border:1.5px solid #3D1800;border-radius:20px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden}
+.rc.sel{border-color:#FF5C1A;background:#241004}
+.rc-bar{position:absolute;top:0;left:0;bottom:0;width:0;background:#FF5C1A;border-radius:4px 0 0 4px;transition:width .2s}
+.rc.sel .rc-bar{width:4px}
+.rc-inner{display:flex;gap:12px;align-items:flex-start;padding-left:0;transition:padding .2s}
+.rc.sel .rc-inner{padding-left:8px}
+.rc-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,92,26,.1);border:1.5px solid #3D1800;flex-shrink:0;transition:all .2s}
+.rc.sel .rc-ico{background:rgba(255,92,26,.18);border-color:#FF5C1A}
+#toast{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:#FF5C1A;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;pointer-events:none;display:none;max-width:90%}
+#toast.show{display:block;animation:tIn .25s ease}
+@keyframes tIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="sidebar">
+    <div class="s-logo">refr<span>d</span></div>
+    <p class="s-tag">Referral-only hiring. No cold applications — every role comes through someone who knows you.</p>
+    <div class="s-pills"><span class="s-pill">Referral-only</span><span class="s-pill">Salary upfront</span><span class="s-pill">AI matching</span><span class="s-pill">Auto bonus</span></div>
+    <div class="s-note">Use the phone to explore →<br><br>Tap Get Started · pick a role · try all three views: Candidate, Referrer, Company</div>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="sbar"><span class="sbar-t" id="clk">9:41</span><span class="sbar-i">▲▲▲ ◉ 🔋</span></div>
+    <div id="toast"></div>
+
+    <!-- SPLASH -->
+    <div class="scr anim" id="s-splash">
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:0 26px">
+        <div style="background:#FF5C1A;border-radius:14px;padding:8px 24px;margin-bottom:22px"><span style="font-size:28px;font-weight:800;color:#fff;letter-spacing:-1px">refrd</span></div>
+        <h1 style="font-size:28px;font-weight:800;text-align:center;line-height:1.2;margin-bottom:10px">Get hired through<br><span style="color:#FF5C1A;font-style:italic">people who know you.</span></h1>
+        <p class="sub" style="text-align:center;margin-bottom:38px">No cold applications. No CV black holes.<br>Just warm, trusted referrals.</p>
+        <div style="width:100%;display:flex;flex-direction:column;gap:10px">
+          <button class="btn btn-p" onclick="go('s-role-picker')">Get Started — It's Free</button>
+          <button class="btn btn-g" onclick="go('s-login')">I already have an account</button>
+        </div>
+        <div class="divider">or continue with</div>
+        <div style="display:flex;gap:10px;width:100%">
+          <button class="btn btn-g" style="flex:1;padding:11px 8px;font-size:13px;font-weight:700">G &nbsp; Google</button>
+          <button class="btn btn-g" style="flex:1;padding:11px 8px;font-size:13px;font-weight:700">in &nbsp; LinkedIn</button>
+        </div>
+        <p style="font-size:11px;color:#7A4A2A;margin-top:16px;text-align:center">By continuing you agree to our Terms &amp; Privacy Policy</p>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="scr hidden" id="s-login">
+      <div class="pad">
+        <button onclick="go('s-splash')" style="font-size:22px;color:#B8845A;margin-bottom:18px">←</button>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2 class="h2" style="margin-bottom:6px">Enter your phone</h2>
+        <p class="sub" style="margin-bottom:26px">We'll send a one-time code. No passwords needed.</p>
+        <div id="ls1">
+          <div style="position:relative;margin-bottom:8px">
+            <div style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:#FF7A3D;display:flex;align-items:center;gap:8px">🇮🇳 +91<div style="width:1px;height:16px;background:#3D1800"></div></div>
+            <input class="inp" id="ph" type="tel" placeholder="98765 43210" style="padding-left:82px;letter-spacing:.06em"/>
+          </div>
+          <p style="font-size:11px;color:#7A4A2A;margin-bottom:22px">Standard SMS rates may apply</p>
+          <button class="btn btn-p" onclick="sendOtp()">Send OTP →</button>
+        </div>
+        <div id="ls2" style="display:none">
+          <div class="eyebrow">OTP SENT</div>
+          <h2 class="h2" style="margin-bottom:6px">Enter the code</h2>
+          <p class="sub" style="margin-bottom:22px">Sent to <strong style="color:#FF7A3D">+91 <span id="phd"></span></strong></p>
+          <div class="otp-wrap">
+            <input class="otp-b" maxlength="1" id="o0" oninput="on(0)"/>
+            <input class="otp-b" maxlength="1" id="o1" oninput="on(1)"/>
+            <input class="otp-b" maxlength="1" id="o2" oninput="on(2)"/>
+            <input class="otp-b" maxlength="1" id="o3" oninput="on(3)"/>
+            <input class="otp-b" maxlength="1" id="o4" oninput="on(4)"/>
+            <input class="otp-b" maxlength="1" id="o5" oninput="on(5)"/>
+          </div>
+          <p style="font-size:12px;color:#7A4A2A;margin-bottom:20px">Didn't get it? <span style="color:#FF7A3D;font-weight:600;cursor:pointer">Resend in 28s</span></p>
+          <button class="btn btn-p" onclick="verOtp()">Verify &amp; Enter Refrd →</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:20px;justify-content:center">
+          <span style="font-size:14px">🔒</span><span style="font-size:11px;color:#7A4A2A">256-bit encrypted · No spam</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLE PICKER -->
+    <div class="scr hidden" id="s-role-picker">
+      <div class="pad">
+        <button onclick="go('s-splash')" style="font-size:22px;color:#B8845A;margin-bottom:16px">←</button>
+        <div class="eyebrow">STEP 1 OF 3</div>
+        <h1 class="h1">Who are you?</h1>
+        <p class="sub" style="margin-bottom:20px">Pick your role — add more later from profile.</p>
+        <div class="rc sel" id="rc-c" onclick="selRole('c')">
+          <div class="rc-bar"></div>
+          <div class="rc-inner">
+            <div class="rc-ico">👤</div>
+            <div style="flex:1"><div class="h3" style="margin-bottom:3px">I'm looking for a job</div><p style="font-size:12px;color:#B8845A;margin-bottom:8px;line-height:1.45">Find roles through people you know. Get warm referrals instead of cold applying.</p><span class="pill pill-or">CANDIDATE</span></div>
+            <div id="ck-c" style="width:20px;height:20px;border-radius:50%;background:#FF5C1A;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
+          </div>
+        </div>
+        <div class="rc" id="rc-r" onclick="selRole('r')">
+          <div class="rc-bar"></div>
+          <div class="rc-inner">
+            <div class="rc-ico">🤝</div>
+            <div style="flex:1"><div class="h3" style="margin-bottom:3px;color:#F5E6D8">I can refer people</div><p style="font-size:12px;color:#B8845A;margin-bottom:8px;line-height:1.45">Help your network get jobs at your company. Earn referral bonuses automatically.</p><span class="pill pill-or">REFERRER</span></div>
+            <div id="ck-r" style="display:none;width:20px;height:20px;border-radius:50%;background:#FF5C1A;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
+          </div>
+        </div>
+        <div class="rc" id="rc-co" onclick="selRole('co')">
+          <div class="rc-bar"></div>
+          <div class="rc-inner">
+            <div class="rc-ico">🏢</div>
+            <div style="flex:1"><div class="h3" style="margin-bottom:3px;color:#F5E6D8">I'm hiring for my company</div><p style="font-size:12px;color:#B8845A;margin-bottom:8px;line-height:1.45">Receive pre-vetted referral candidates from your own employees. No CV screening.</p><span class="pill pill-or">COMPANY</span></div>
+            <div id="ck-co" style="display:none;width:20px;height:20px;border-radius:50%;background:#FF5C1A;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
+          </div>
+        </div>
+        <div style="background:#1C0C03;border:1px solid #2A1000;border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;gap:8px;align-items:center"><span>⭐</span><p style="font-size:12px;color:#7A4A2A;line-height:1.4">You can hold <strong style="color:#B8845A">multiple roles</strong> — switch anytime from your profile.</p></div>
+        <button class="btn btn-p" id="cnt-btn" onclick="contRole()">Continue as Candidate →</button>
+      </div>
+    </div>
+
+    <!-- CANDIDATE HOME -->
+    <div class="scr hidden" id="s-chome">
+      <div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+          <div><p style="font-size:12px;color:#B8845A;margin-bottom:2px">Good morning,</p><div style="font-size:26px;font-weight:800;line-height:1.1">Aryan <span style="color:#FF5C1A;font-style:italic">Mehta</span></div></div>
+          <button style="width:40px;height:40px;border-radius:50%;background:#1C0C03;border:1.5px solid #3D1800;font-size:18px;position:relative" onclick="toast('Notifications cleared')">🔔<div id="nd" style="position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#FF5C1A;border:1.5px solid #0D0500"></div></button>
+        </div>
+        <div class="hero">
+          <p style="font-size:10px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.14em;margin-bottom:4px">YOUR NETWORK TODAY</p>
+          <div style="font-size:52px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px">14</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:14px">contacts at companies actively hiring</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="background:#fff;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:#FF5C1A">7 matches</div>
+            <div style="background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff">₹35L+ avg</div>
+            <div style="background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff">3 pending</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">3</div><div class="stat-l">ACTIVE REFS</div></div>
+          <div class="stat"><div class="stat-n">★5</div><div class="stat-l">TOP REFERRER</div></div>
+          <div class="stat"><div class="stat-n">94%</div><div class="stat-l">BEST MATCH</div></div>
+        </div>
+        <div class="ai-s"><span class="ai-b">AI</span><p class="ai-t"><strong style="color:#FF7A3D">Ankit at Google</strong> can refer you to 2 roles matching your profile at ₹35–50L. Your resume scores <strong style="color:#FF7A3D">94% match.</strong></p></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:#B8845A">VIA YOUR NETWORK</div><div style="font-size:12px;color:#FF7A3D;font-weight:600;cursor:pointer">see all</div></div>
+        <div class="card" onclick="go('s-rd','gd')" style="cursor:pointer"><div class="cbar"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.1em">GOOGLE</span><span style="background:#2A1000;border:1px solid #3D1800;border-radius:8px;padding:2px 9px;font-size:10px;font-weight:700;color:#FF7A3D">₹35–50L</span></div><div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px">Senior Product Designer</div><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:24px;height:24px;font-size:9px">AK</div><span style="font-size:12px;color:#B8845A">via Ankit Kumar</span><span style="margin-left:auto;font-size:11px;color:#FF7A3D">★★★★★</span></div></div></div>
+        <div class="card" onclick="go('s-rd','sp')" style="cursor:pointer"><div style="height:3px;background:#FF7A3D"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:10px;font-weight:700;color:#FF9A6C;letter-spacing:.1em">SWIGGY</span><span style="background:#2A1000;border:1px solid #3D1800;border-radius:8px;padding:2px 9px;font-size:10px;font-weight:700;color:#FF9A6C">₹28–40L</span></div><div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px">Product Manager II</div><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:24px;height:24px;font-size:9px;background:#FF9A6C">PR</div><span style="font-size:12px;color:#B8845A">via Priya Rao</span><span style="margin-left:auto;font-size:11px;color:#FF9A6C">★★★★</span></div></div></div>
+        <div class="card" onclick="go('s-rd','rp')" style="cursor:pointer"><div style="height:3px;background:#FF9A6C"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:10px;font-weight:700;color:#FF9A6C;letter-spacing:.1em">RAZORPAY</span><span style="background:#2A1000;border:1px solid #3D1800;border-radius:8px;padding:2px 9px;font-size:10px;font-weight:700;color:#FF9A6C">₹30–45L</span></div><div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px">SWE II — Backend</div><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:24px;height:24px;font-size:9px">VS</div><span style="font-size:12px;color:#B8845A">via Vikram Singh</span><span style="margin-left:auto;font-size:11px;color:#FF5C1A">★★★★★</span></div></div></div>
+      </div>
+      <div class="bnav"><div class="bn" onclick="go('s-chome')"><div class="bn-bar on"></div><span class="bn-lbl on">Home</span></div><div class="bn" onclick="go('s-track')"><div class="bn-bar"></div><span class="bn-lbl">Track</span></div><div class="bn" onclick="go('s-prof')"><div class="bn-bar"></div><span class="bn-lbl">Me</span></div></div>
+    </div>
+
+    <!-- ROLE DETAIL -->
+    <div class="scr hidden" id="s-rd">
+      <div class="pad">
+        <button onclick="go('s-chome')" style="font-size:22px;color:#B8845A;margin-bottom:14px">←</button>
+        <div style="background:#FF5C1A;border-radius:24px;padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-30px;right:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.07)"></div>
+          <div id="rd-logo" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;margin-bottom:10px">G</div>
+          <div id="rd-title" style="font-size:21px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px">Senior Product Designer</div>
+          <div id="rd-meta" style="font-size:12px;color:rgba(255,255,255,.75);margin-bottom:12px">Google · Bengaluru · Hybrid</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><div id="rd-sal" style="background:#fff;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:#FF5C1A">₹35–50L</div><div id="rd-match" style="background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff">94% match</div></div>
+        </div>
+        <div class="ai-s"><span class="ai-b">AI</span><div><div style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.06em;margin-bottom:4px">MATCH ANALYSIS</div><div id="rd-ai" class="ai-t">Your 4yr Figma + UX experience directly matches the JD. Referrer Ankit Kumar ★★★★★ places your referral at top of inbox. Est. response: 3–5 days.</div></div></div>
+        <div class="card" style="margin-bottom:12px"><div class="cb"><div style="font-size:10px;font-weight:700;color:#B8845A;letter-spacing:.1em;margin-bottom:10px">YOUR REFERRER</div><div style="display:flex;gap:12px;align-items:center"><div class="av" id="rd-av" style="width:48px;height:48px;font-size:16px">AK</div><div style="flex:1"><div id="rd-rn" style="font-size:15px;font-weight:700;color:#fff;margin-bottom:2px">Ankit Kumar</div><div id="rd-rr" style="font-size:12px;color:#B8845A">Eng Lead · Google · 3yr tenure</div></div><div style="text-align:right"><div id="rd-rs" style="font-size:13px;color:#FF7A3D">★★★★★</div><div style="font-size:10px;color:#7A4A2A;margin-top:2px">Rating 5</div></div></div></div></div>
+        <div style="margin-bottom:12px"><button onclick="togNote()" id="ntog" style="color:#FF7A3D;font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center"><span id="nico">+</span> Add a personal note (recommended)</button><textarea id="narea" class="inp" rows="3" placeholder="Hi Ankit, we met at ProductCon…" style="display:none;margin-top:8px;resize:none;line-height:1.5;font-size:13px"></textarea></div>
+        <div id="rd-cta"><button class="btn btn-p" id="rd-btn" onclick="sendRef()">Request Referral from Ankit →</button><p style="font-size:11px;color:#7A4A2A;text-align:center;margin-top:10px">Salary confirmed · 10-second process</p></div>
+        <div id="rd-ok" style="display:none;background:#1C0C03;border:1.5px solid #FF5C1A;border-radius:18px;padding:18px 20px;text-align:center"><div style="font-size:28px;margin-bottom:8px">🎉</div><div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:6px">Request sent!</div><p style="font-size:13px;color:#B8845A">Track it in the Tracker tab. They'll respond within 48h.</p></div>
+      </div>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="scr hidden" id="s-track">
+      <div class="pad">
+        <button onclick="go('s-chome')" style="font-size:22px;color:#B8845A;margin-bottom:14px">←</button>
+        <div class="eyebrow">MY REFERRALS</div>
+        <h2 class="h2" style="margin-bottom:4px">Active Tracker</h2>
+        <p class="sub" style="margin-bottom:20px">3 active · 1 hired this year</p>
+        <div class="card"><div style="height:3px;background:#FF7A3D"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><div style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.1em">GOOGLE</div><div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">Sr. Product Designer</div></div><span class="pill pill-g">Forwarded</span></div><div class="pipe"><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl d"></div><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl d"></div><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl"></div><div class="ps" style="background:#0D0500;border:1.5px solid #FF5C1A;color:#FF5C1A">4</div><div class="pl"></div><div class="ps" style="background:#241004;border:1.5px solid #3D1800;color:#7A4A2A">5</div></div><p style="font-size:10px;color:#7A4A2A;margin-top:6px">via Ankit Kumar · Step 3 of 5</p></div></div>
+        <div class="card"><div style="height:3px;background:#FF5C1A"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><div style="font-size:10px;font-weight:700;color:#FF9A6C;letter-spacing:.1em">SWIGGY</div><div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">Product Manager II</div></div><span class="pill pill-or">Pending</span></div><div class="pipe"><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl"></div><div class="ps" style="background:#0D0500;border:1.5px solid #FF5C1A;color:#FF5C1A">2</div><div class="pl"></div><div class="ps" style="background:#241004;border:1.5px solid #3D1800;color:#7A4A2A">3</div><div class="pl"></div><div class="ps" style="background:#241004;border:1.5px solid #3D1800;color:#7A4A2A">4</div><div class="pl"></div><div class="ps" style="background:#241004;border:1.5px solid #3D1800;color:#7A4A2A">5</div></div><p style="font-size:10px;color:#7A4A2A;margin-top:6px">via Priya Rao · Step 1 of 5</p></div></div>
+        <div class="card"><div style="height:3px;background:#FF5C1A"></div><div class="cb"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><div style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.1em">RAZORPAY</div><div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">SWE II — Backend</div></div><span class="pill pill-b">Viewed</span></div><div class="pipe"><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl d"></div><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl d"></div><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl d"></div><div class="ps" style="background:#FF5C1A;color:#fff;font-size:11px">✓</div><div class="pl"></div><div class="ps" style="background:#0D0500;border:1.5px solid #FF5C1A;color:#FF5C1A">5</div></div><p style="font-size:10px;color:#7A4A2A;margin-top:6px">via Vikram Singh · Step 4 of 5</p></div></div>
+      </div>
+      <div class="bnav"><div class="bn" onclick="go('s-chome')"><div class="bn-bar"></div><span class="bn-lbl">Home</span></div><div class="bn" onclick="go('s-track')"><div class="bn-bar on"></div><span class="bn-lbl on">Track</span></div><div class="bn" onclick="go('s-prof')"><div class="bn-bar"></div><span class="bn-lbl">Me</span></div></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="scr hidden" id="s-prof">
+      <div class="pad">
+        <button onclick="go('s-chome')" style="font-size:22px;color:#B8845A;margin-bottom:14px">←</button>
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:22px"><div class="av" style="width:64px;height:64px;font-size:22px">AM</div><div><div style="font-size:22px;font-weight:800;color:#fff">Aryan Mehta</div><p style="font-size:12px;color:#B8845A;margin-top:2px">Product Designer · 4yr exp</p><span class="pill pill-or" style="margin-top:6px;display:inline-block">CANDIDATE</span></div></div>
+        <div class="card" style="margin-bottom:12px"><div class="cb"><div style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.1em;margin-bottom:10px">SWITCH ROLE</div>
+          <div onclick="go('s-chome')" style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #2A1000;cursor:pointer"><span style="font-size:18px">👤</span><span style="flex:1;font-size:14px;color:#fff">Candidate</span><span style="font-size:12px;color:#FF5C1A;font-weight:600">Active ✓</span></div>
+          <div onclick="go('s-rhome')" style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #2A1000;cursor:pointer"><span style="font-size:18px">🤝</span><span style="flex:1;font-size:14px;color:#B8845A">Referrer</span><span style="font-size:12px;color:#7A4A2A">Switch →</span></div>
+          <div onclick="go('s-cohome')" style="display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer"><span style="font-size:18px">🏢</span><span style="flex:1;font-size:14px;color:#B8845A">Company</span><span style="font-size:12px;color:#7A4A2A">Switch →</span></div>
+        </div></div>
+        <div class="card" style="margin-bottom:16px"><div class="cb"><div style="font-size:10px;font-weight:700;color:#FF7A3D;letter-spacing:.1em;margin-bottom:10px">PROFILE DETAILS</div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2A1000;font-size:13px"><span style="color:#B8845A">Target role</span><span style="color:#F5E6D8;text-align:right;max-width:55%">Product Designer / UX Lead</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2A1000;font-size:13px"><span style="color:#B8845A">Expected salary</span><span style="color:#F5E6D8">₹20L – ₹50L</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2A1000;font-size:13px"><span style="color:#B8845A">Location</span><span style="color:#F5E6D8">Bengaluru · Remote ok</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px"><span style="color:#B8845A">Experience</span><span style="color:#F5E6D8">4 years</span></div>
+        </div></div>
+        <button class="btn btn-g" onclick="go('s-splash')">Log out</button>
+      </div>
+      <div class="bnav"><div class="bn" onclick="go('s-chome')"><div class="bn-bar"></div><span class="bn-lbl">Home</span></div><div class="bn" onclick="go('s-track')"><div class="bn-bar"></div><span class="bn-lbl">Track</span></div><div class="bn" onclick="go('s-prof')"><div class="bn-bar on"></div><span class="bn-lbl on">Me</span></div></div>
+    </div>
+
+    <!-- REFERRER HOME -->
+    <div class="scr hidden" id="s-rhome">
+      <div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px"><div><p style="font-size:12px;color:#B8845A;margin-bottom:2px">Logged in as</p><div style="font-size:26px;font-weight:800">Hey, <span style="color:#FF5C1A;font-style:italic">Ankit 👋</span></div></div><span class="pill pill-or">REFERRER</span></div>
+        <div class="hero" style="margin-bottom:14px"><p style="font-size:10px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.12em;margin-bottom:4px">TOTAL EARNED THIS YEAR</p><div style="font-size:38px;font-weight:800;color:#fff;line-height:1;margin-bottom:2px">₹3,50,000</div><p style="font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px">From 4 successful referrals</p><div style="display:flex;gap:20px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px"><div><div style="font-size:16px;font-weight:800;color:#fff">★★★★★</div><div style="font-size:9px;color:rgba(255,255,255,.55);letter-spacing:.06em">RATING</div></div><div><div style="font-size:16px;font-weight:800;color:#fff">12</div><div style="font-size:9px;color:rgba(255,255,255,.55);letter-spacing:.06em">REFERRED</div></div><div><div style="font-size:16px;font-weight:800;color:#fff">4</div><div style="font-size:9px;color:rgba(255,255,255,.55);letter-spacing:.06em">HIRED</div></div></div></div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:#B8845A;margin-bottom:10px">INCOMING REQUESTS (2)</div>
+        <!-- req 1 -->
+        <div class="card" id="rq1"><div style="height:3px;background:#FF5C1A"></div><div class="cb"><div style="font-size:9px;font-weight:700;color:#FF5C1A;letter-spacing:.12em;margin-bottom:10px">NEW REQUEST</div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="av" style="width:44px;height:44px;font-size:14px">MS</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:#fff">Meera Shah</div><p style="font-size:11px;color:#B8845A;margin-top:2px">5yr · Ex-Flipkart PM · IIT-B</p></div><div style="background:#2A1000;border:1.5px solid #FF5C1A;border-radius:8px;padding:3px 9px;font-size:10px;font-weight:700;color:#FF5C1A">94% match</div></div><div class="ai-s"><span class="ai-b">AI</span><p class="ai-t">Strong candidate — her PM background at Flipkart aligns closely. Low risk to your reputation score.</p></div><div style="background:#241004;border:1px solid #2A1000;border-radius:12px;padding:10px 12px;margin-bottom:10px"><p style="font-size:12px;color:#F5E6D8;font-style:italic;line-height:1.5">"Hi Ankit, we met at ProductCon. I'd love your support for the Senior PM role!"</p></div><p style="font-size:12px;color:#FF7A3D;font-weight:600;margin-bottom:12px">Senior PM · Google · ₹35–50L confirmed</p><div id="rq1-a" style="display:flex;gap:8px"><button class="btn-sm" style="flex:1;padding:12px 8px;font-size:13px;border-radius:14px" onclick="accReq('rq1')">Accept &amp; Refer ✓</button><button onclick="decReq('rq1')" style="width:46px;background:#241004;border:1.5px solid #3D1800;border-radius:14px;font-size:18px;color:#7A4A2A;cursor:pointer">✕</button></div></div></div>
+        <!-- req 2 -->
+        <div class="card" id="rq2"><div style="height:3px;background:#FF7A3D"></div><div class="cb"><div style="font-size:9px;font-weight:700;color:#FF7A3D;letter-spacing:.12em;margin-bottom:10px">NEW REQUEST</div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="av" style="width:44px;height:44px;font-size:14px;background:#FF7A3D">RD</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:#fff">Rahul Desai</div><p style="font-size:11px;color:#B8845A;margin-top:2px">3yr · Ex-Ola SWE · NIT-T</p></div><div style="background:#2A1000;border:1.5px solid #FF7A3D;border-radius:8px;padding:3px 9px;font-size:10px;font-weight:700;color:#FF7A3D">79% match</div></div><div class="ai-s"><span class="ai-b">AI</span><p class="ai-t">Good technical profile. Node.js and Go match the JD. Moderate risk to your reputation score.</p></div><div style="background:#241004;border:1px solid #2A1000;border-radius:12px;padding:10px 12px;margin-bottom:10px"><p style="font-size:12px;color:#F5E6D8;font-style:italic;line-height:1.5">"Hi Ankit, I came across the SWE opening. Your referral would mean a lot!"</p></div><p style="font-size:12px;color:#FF7A3D;font-weight:600;margin-bottom:12px">SWE II — Backend · Google · ₹30–45L confirmed</p><div id="rq2-a" style="display:flex;gap:8px"><button class="btn-sm" style="flex:1;padding:12px 8px;font-size:13px;border-radius:14px" onclick="accReq('rq2')">Accept &amp; Refer ✓</button><button onclick="decReq('rq2')" style="width:46px;background:#241004;border:1.5px solid #3D1800;border-radius:14px;font-size:18px;color:#7A4A2A;cursor:pointer">✕</button></div></div></div>
+        <button class="btn btn-g" style="margin-top:4px" onclick="go('s-chome')">Switch to Candidate view →</button>
+      </div>
+    </div>
+
+    <!-- COMPANY HOME -->
+    <div class="scr hidden" id="s-cohome">
+      <div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><div><div style="font-size:10px;font-weight:700;color:#FF5C1A;letter-spacing:.14em;margin-bottom:3px">COMPANY PORTAL</div><div style="font-size:26px;font-weight:800">Priority Inbox</div></div><span class="pill" style="background:#2A1000;border:1.5px solid #FF5C1A;color:#FF7A3D">3 new</span></div>
+        <div class="stats"><div class="stat" style="border-color:#FF5C1A"><div class="stat-n">3</div><div class="stat-l">PRIORITY</div></div><div class="stat"><div class="stat-n" style="color:#B8845A">5</div><div class="stat-l">STANDARD</div></div><div class="stat"><div class="stat-n" style="color:#7A4A2A">2</div><div class="stat-l">ALUMNI</div></div></div>
+        <div class="ai-s"><span class="ai-b">AI</span><p class="ai-t">3 candidates scored 90%+ match. Top referral from ★★★★★ employee. Recommend fast-tracking <strong style="color:#FF7A3D">Rohan Mehta.</strong></p></div>
+        <!-- co card 1 -->
+        <div class="card" style="border-color:#FF5C1A"><div style="height:3px;background:#FF5C1A"></div><div class="cb"><div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="font-size:8px;font-weight:700;color:#FF5C1A;letter-spacing:.12em">★★★★★ PRIORITY REFERRAL</span><div style="background:#2A1000;border:1.5px solid #FF5C1A;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:700;color:#FF5C1A;margin-left:auto">92%</div></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="av" style="width:44px;height:44px;font-size:14px">RM</div><div><div style="font-size:15px;font-weight:700;color:#fff">Rohan Mehta</div><p style="font-size:11px;color:#B8845A;margin-top:1px">Senior SWE · 6yr exp · IIT-D</p></div></div><p style="font-size:11px;color:#B8845A;margin-bottom:8px">Referred by <strong style="color:#FF7A3D">Vikram Singh</strong> · ★★★★★ · Eng Lead · 4yr tenure</p><div class="ai-s" style="margin-bottom:10px"><span class="ai-b">AI</span><p class="ai-t">Vikram's previous referrals have 100% retention. High-confidence hire. Salary within band.</p></div><div id="co1-a" style="display:flex;gap:8px"><button class="btn-sm" style="flex:1;border-radius:12px;padding:10px 8px;font-size:12px" onclick="schInt('co1')">Schedule Interview</button><button class="btn-o" onclick="saveCo('co1')">Save</button></div></div></div>
+        <!-- co card 2 -->
+        <div class="card"><div style="height:3px;background:#FF9A6C"></div><div class="cb"><div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="font-size:8px;font-weight:700;color:#B8845A;letter-spacing:.12em">★★★ STANDARD REFERRAL</span><div style="background:#2A1000;border:1px solid #3D1800;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:700;color:#B8845A;margin-left:auto">86%</div></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="av" style="width:44px;height:44px;font-size:14px;background:#FF9A6C">SP</div><div><div style="font-size:15px;font-weight:700;color:#fff">Sneha Patel</div><p style="font-size:11px;color:#B8845A;margin-top:1px">UX Designer · 4yr exp · NIFT</p></div></div><p style="font-size:11px;color:#B8845A;margin-bottom:8px">Referred by <strong style="color:#FF9A6C">Divya Nair</strong> · ★★★ · Designer · 1yr tenure</p><div class="ai-s" style="margin-bottom:10px"><span class="ai-b">AI</span><p class="ai-t">Solid Figma skills. Mid-tier referrer. Standard review recommended.</p></div><div id="co2-a" style="display:flex;gap:8px"><button class="btn-sm" style="flex:1;border-radius:12px;padding:10px 8px;font-size:12px" onclick="schInt('co2')">Schedule Interview</button><button class="btn-o" onclick="saveCo('co2')">Save</button></div></div></div>
+        <!-- co card 3 -->
+        <div class="card"><div style="height:3px;background:#FF7A3D"></div><div class="cb"><div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="font-size:8px;font-weight:700;color:#FF7A3D;letter-spacing:.12em">★★★★ GOOD REFERRAL</span><div style="background:#2A1000;border:1px solid #3D1800;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:700;color:#FF7A3D;margin-left:auto">71%</div></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="av" style="width:44px;height:44px;font-size:14px;background:#FF7A3D">KS</div><div><div style="font-size:15px;font-weight:700;color:#fff">Karan Shah</div><p style="font-size:11px;color:#B8845A;margin-top:1px">PM II · 3yr exp · BITS Pilani</p></div></div><p style="font-size:11px;color:#B8845A;margin-bottom:8px">Referred by <strong style="color:#FF7A3D">Priya Rao</strong> · ★★★★ · PM · 2yr tenure</p><div id="co3-a" style="display:flex;gap:8px"><button class="btn-sm" style="flex:1;border-radius:12px;padding:10px 8px;font-size:12px" onclick="schInt('co3')">Schedule Interview</button><button class="btn-o" onclick="saveCo('co3')">Save</button></div></div></div>
+        <button class="btn btn-g" style="margin-top:4px" onclick="go('s-chome')">Switch to Candidate view →</button>
+      </div>
+      <div class="bnav"><div class="bn" onclick="go('s-cohome')"><div class="bn-bar on"></div><span class="bn-lbl on">Inbox</span></div><div class="bn"><div class="bn-bar"></div><span class="bn-lbl">Roles</span></div><div class="bn"><div class="bn-bar"></div><span class="bn-lbl">Analytics</span></div><div class="bn" onclick="go('s-prof')"><div class="bn-bar"></div><span class="bn-lbl">Settings</span></div></div>
+    </div>
+
+  </div>
+</div>
+<script>
+// Clock
+function tick(){const n=new Date();document.getElementById('clk').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();}
+tick();setInterval(tick,30000);
+
+// Navigation
+let cur='s-splash';
+const rdData={
+  gd:{logo:'G',title:'Senior Product Designer',meta:'Google · Bengaluru · Hybrid',sal:'₹35–50L',match:'94% match',ai:"Your 4yr Figma + UX experience directly matches the JD. Referrer Ankit Kumar ★★★★★ places your referral at top of inbox. Est. response: 3–5 days.",av:'AK',rn:'Ankit Kumar',rr:'Eng Lead · Google · 3yr tenure',rs:'★★★★★',rf:'Ankit'},
+  sp:{logo:'S',title:'Product Manager II',meta:'Swiggy · Mumbai · Hybrid',sal:'₹28–40L',match:'88% match',ai:"Your B2C and growth experience aligns with this PM role. Priya Rao ★★★★ is a current employee. Good inbox placement expected.",av:'PR',rn:'Priya Rao',rr:'PM · Swiggy · 2yr tenure',rs:'★★★★',rf:'Priya'},
+  rp:{logo:'R',title:'SWE II — Backend',meta:'Razorpay · Bengaluru · Remote',sal:'₹30–45L',match:'82% match',ai:"Your Node.js background matches the JD. Vikram Singh ★★★★★ is an Eng Lead — his referrals get highest priority placement.",av:'VS',rn:'Vikram Singh',rr:'Backend Lead · Razorpay · 4yr',rs:'★★★★★',rf:'Vikram'}
+};
+function go(id,p){
+  if(id==='s-rd'&&p){
+    const d=rdData[p]||rdData.gd;
+    document.getElementById('rd-logo').textContent=d.logo;
+    document.getElementById('rd-title').textContent=d.title;
+    document.getElementById('rd-meta').textContent=d.meta;
+    document.getElementById('rd-sal').textContent=d.sal;
+    document.getElementById('rd-match').textContent=d.match;
+    document.getElementById('rd-ai').textContent=d.ai;
+    document.getElementById('rd-av').textContent=d.av;
+    document.getElementById('rd-rn').textContent=d.rn;
+    document.getElementById('rd-rr').textContent=d.rr;
+    document.getElementById('rd-rs').textContent=d.rs;
+    document.getElementById('rd-btn').textContent='Request Referral from '+d.rf+' →';
+    document.getElementById('rd-cta').style.display='block';
+    document.getElementById('rd-ok').style.display='none';
+    document.getElementById('rd-btn').disabled=false;
+    document.getElementById('narea').style.display='none';
+    document.getElementById('nico').textContent='+';
+  }
+  const old=document.getElementById(cur);
+  const nxt=document.getElementById(id);
+  if(!nxt)return;
+  if(old)old.classList.add('hidden');
+  nxt.classList.remove('hidden');
+  nxt.classList.remove('anim');
+  void nxt.offsetWidth;
+  nxt.classList.add('anim');
+  nxt.scrollTop=0;
+  cur=id;
+}
+
+// Toast
+let tt;
+function toast(m){
+  const el=document.getElementById('toast');
+  el.textContent=m;el.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2800);
+  const nd=document.getElementById('nd');if(nd)nd.style.display='none';
+}
+
+// Login
+function sendOtp(){
+  const ph=document.getElementById('ph').value;
+  if(ph.length<8){toast('Enter a valid phone number');return;}
+  document.getElementById('phd').textContent=ph;
+  document.getElementById('ls1').style.display='none';
+  document.getElementById('ls2').style.display='block';
+  toast('OTP sent to +91 '+ph+' 📱');
+}
+function on(i){
+  const v=document.getElementById('o'+i).value;
+  if(v&&i<5)document.getElementById('o'+(i+1)).focus();
+  if(i===5)setTimeout(verOtp,400);
+}
+function verOtp(){toast('Verified! Welcome to Refrd 🎉');setTimeout(()=>go('s-role-picker'),900);}
+
+// Role picker
+let selR='c';
+const rNames={c:'Candidate',r:'Referrer',co:'Company'};
+const rDest={c:'s-chome',r:'s-rhome',co:'s-cohome'};
+function selRole(r){
+  ['c','r','co'].forEach(id=>{
+    document.getElementById('rc-'+id).classList.toggle('sel',id===r);
+    const ck=document.getElementById('ck-'+id);
+    ck.style.display=id===r?'flex':'none';
+  });
+  selR=r;
+  document.getElementById('cnt-btn').textContent='Continue as '+rNames[r]+' →';
+}
+function contRole(){go(rDest[selR]);}
+
+// Role detail
+function togNote(){
+  const a=document.getElementById('narea'),i=document.getElementById('nico');
+  if(a.style.display==='none'){a.style.display='block';i.textContent='−';a.focus();}
+  else{a.style.display='none';i.textContent='+';}
+}
+function sendRef(){
+  const b=document.getElementById('rd-btn');
+  b.textContent='Sending…';b.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('rd-cta').style.display='none';
+    document.getElementById('rd-ok').style.display='block';
+    toast('Referral request sent! 🎉');
+  },1200);
+}
+
+// Referrer
+function accReq(id){
+  document.getElementById(id+'-a').innerHTML='<div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3);border-radius:12px;padding:10px 14px;text-align:center;font-size:13px;color:#4ade80;width:100%">Forwarded to company ✓</div>';
+  toast('Accepted & forwarded to company! 🎉');
+}
+function decReq(id){
+  const c=document.getElementById(id);
+  c.style.opacity='0.4';c.style.pointerEvents='none';
+  document.getElementById(id+'-a').innerHTML='<div style="color:#7A4A2A;font-size:12px;text-align:center;padding:8px;width:100%">Request declined</div>';
+  toast('Request declined.');
+}
+
+// Company
+function schInt(id){
+  document.getElementById(id+'-a').innerHTML='<div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3);border-radius:12px;padding:10px 14px;text-align:center;font-size:13px;color:#4ade80;width:100%">Interview scheduled ✓ — candidate notified</div>';
+  toast('Interview scheduled! Candidate notified.');
+}
+function saveCo(id){toast('Candidate saved to shortlist.');}
+</script>
+</body>
+</html>
